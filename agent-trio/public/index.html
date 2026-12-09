@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Agent Trio · AI Event Planner</title>
+  <meta name="description" content="Three AI agents (Mastermind, Workhorse, Devil's Advocate) plan your event: schedule, budget split and checklist." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <h1>Agent <span class="grad">Trio</span></h1>
+      <p class="sub">An AI event planner where one agent plans, one builds, and one tries to break it.</p>
+      <div class="trio">
+        <span class="chip mm">🧠 Mastermind <i>plans &amp; assigns</i></span>
+        <span class="chip wh">🛠️ Workhorse <i>does the work</i></span>
+        <span class="chip da">😈 Devil's Advocate <i>finds the flaws</i></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap grid">
+    <section class="card" aria-labelledby="formTitle">
+      <h2 id="formTitle">Your event</h2>
+      <form id="form" novalidate>
+        <label>Event type
+          <select id="type"></select>
+        </label>
+        <label>Event name <small>(optional)</small>
+          <input id="name" type="text" maxlength="80" placeholder="e.g. TechFest 2027" />
+        </label>
+        <div class="row">
+          <label>Date
+            <input id="date" type="date" required />
+          </label>
+          <label>Start time
+            <input id="startTime" type="time" />
+          </label>
+        </div>
+        <div class="row">
+          <label>Budget (₹)
+            <input id="budget" type="number" min="1000" step="500" inputmode="numeric" placeholder="100000" required />
+          </label>
+          <label>Guests
+            <input id="guests" type="number" min="1" step="1" inputmode="numeric" placeholder="200" required />
+          </label>
+        </div>
+        <p id="formError" class="error" role="alert" hidden></p>
+        <button id="go" class="primary" type="submit">Plan my event</button>
+      </form>
+      <p class="hint" id="modeHint"></p>
+    </section>
+
+    <section class="out" aria-live="polite">
+      <div id="empty" class="card empty">
+        <p>Fill in the form and the three agents will build a schedule, budget split and checklist, then argue about it before handing it over.</p>
+      </div>
+
+      <div id="chat" class="card" hidden>
+        <h2>Agent conversation <span id="badge" class="badge"></span></h2>
+        <ol id="log" class="log"></ol>
+      </div>
+
+      <div id="result" hidden>
+        <div class="card summary" id="summary"></div>
+        <div class="card">
+          <div class="tabs" role="tablist">
+            <button role="tab" data-tab="schedule" class="on">Schedule</button>
+            <button role="tab" data-tab="budget">Budget</button>
+            <button role="tab" data-tab="checklist">Checklist</button>
+            <button role="tab" data-tab="risks">Risks <span id="riskCount" class="count"></span></button>
+          </div>
+          <div id="tab-schedule" class="panel"></div>
+          <div id="tab-budget" class="panel" hidden></div>
+          <div id="tab-checklist" class="panel" hidden></div>
+          <div id="tab-risks" class="panel" hidden></div>
+          <div class="actions">
+            <button id="copy" class="ghost" type="button">Copy as text</button>
+            <button id="print" class="ghost" type="button">Print / Save PDF</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">Built for PromptWars × Syntax Squad</footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
